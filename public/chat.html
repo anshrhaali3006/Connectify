@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberChat | Neon Network</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Cyberpunk background effects -->
+  <div class="cyber-grid"></div>
+  <div class="cyber-lines"></div>
+  <div class="neon-pulse"></div>
+
+  <div class="chat-container shadow-lg">
+    <!-- Header -->
+    <nav class="navbar navbar-dark">
+      <div class="container-fluid">
+        <span class="navbar-brand">
+          <i class="fas fa-satellite-dish me-2"></i>
+          CONNECTIFY v2.0
+        </span>
+        <button class="cyberpunk-btn" id="exitChatBtn">
+          <i class="fas fa-times me-1"></i> Exit Chat
+        </button>
+      </div>
+    </nav>
+
+    <!-- Chat Interface -->
+    <div id="chat-interface">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="user-info">
+          <div class="d-flex align-items-center" style="flex: 1; min-width: 0;">
+            <div class="user-status" style="background-color: lime;"></div>
+            <h5 class="m-0" id="current-username">NEO_USER_247</h5>
+          </div>
+          <div class="small text-truncate" id="room-name-display" style="flex: 1; text-align: right; min-width: 0;">
+            #NEON_NETWORK</div>
+        </div>
+
+        <button class="sidebar-toggle d-md-none">
+          <i class="fas fa-chevron-down"></i>
+        </button>
+
+        <div class="active-users-header">
+          <h6 class="m-0">ACTIVE TERMINALS</h6>
+          <span id="online-count" class="badge">0</span>
+        </div>
+
+        <div id="user-list">
+          <!-- User items will be added dynamically -->
+        </div>
+      </div>
+
+      <!-- Main Chat Area -->
+      <div class="main-chat">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <h5 class="m-0" id="active-chat-name">CHAT ROOM</h5>
+          <button id="exitPrivateChatBtn" class="btn btn-sm btn-secondary ms-2 d-none">
+            <i class="fas fa-times me-1"></i> Exit Private
+          </button>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages" id="messages">
+          <!-- Messages will be added dynamically -->
+          <!-- Typing Indicator -->
+          <div class="typing-indicator" id="typing-indicator">
+            <span id="typing-text">QUANTUM_QUEEN is typing...</span>
+          </div>
+        </div>
+
+        <!-- Message Form -->
+        <div class="message-form-container">
+          <form id="message-form" class="d-flex align-items-center">
+            <button type="button" id="file-upload-btn" class="btn btn-secondary rounded-circle me-2">
+              <i class="fas fa-image"></i>
+            </button>
+            <input type="text" id="msg-input" placeholder="Transmit message..." autocomplete="off" class="form-control me-2">
+            <button type="submit" class="btn btn-primary rounded-circle">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" style="display: none;">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<script src="user.js"></script>
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="chat.js"></script>
+</body>
+
+</html>

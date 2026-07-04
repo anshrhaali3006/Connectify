@@ -1,0 +1,390 @@
+ :root {
+  --purple: #a000ff;
+  --cyan: #00ffee;
+  --dark-bg: #1b1b33;
+  --card-bg: #252547;
+  --border-color: #3a3a6f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  overflow-x: hidden;
+
+  
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--dark-bg);
+  color: #f0f0ff;
+}
+
+nav.neon-nav {
+  background: rgba(14, 13, 34, 0.95);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.1);
+  
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: var(--cyan);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+nav .nav-link,
+nav.navbar .navbar-nav .nav-link {
+  color: #ccc;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav .nav-link:hover,
+nav.navbar .navbar-nav .nav-link:hover {
+  color: var(--cyan) !important;
+  transform: translateY(-2px);
+}
+
+.signin-btn {
+  background: transparent;
+  border: 2px solid var(--cyan);
+  padding: 8px 18px;
+  border-radius: 25px;
+  color: var(--cyan);
+  font-weight: bold;
+  font-family: 'Orbitron', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.signin-btn:hover {
+  background: var(--cyan);
+  color: var(--dark-bg);
+  box-shadow: 0 0 12px var(--cyan);
+  transform: scale(1.05);
+}
+
+.navbar-toggler i {
+  color: var(--cyan);
+  font-size: 24px;
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  background-color: rgb(7, 7, 15);
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.section {
+  padding: 80px 40px;
+}
+
+.features,
+.how-it-works,
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+.feature-card,
+.step-card,
+.testimonial-card,
+.faq {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 12px rgba(160, 0, 255, 0.25);
+}
+
+.feature-card i,
+.step-card i,
+.testimonial-card i {
+  font-size: 28px;
+  color: var(--cyan);
+  margin-bottom: 15px;
+}
+
+.chat-preview {
+  text-align: center;
+}
+
+.chat-preview img {
+  width: 90%;
+  max-width: 700px;
+  border-radius: 20px;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 20px var(--purple);
+}
+
+.faq-section {
+  display: grid;
+  gap: 20px;
+}
+
+.faq {
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faq-header i:first-child {
+  color: var(--cyan);
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.faq-header h4 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+}
+
+.toggle-icon {
+  font-size: 16px;
+  color: var(--cyan);
+  transition: transform 0.3s ease;
+}
+
+.faq.open .toggle-icon {
+  transform: rotate(180deg);
+}
+
+.faq-body {
+  display: none;
+  margin-top: 15px;
+  padding-left: 30px;
+  color: #ccc;
+}
+
+
+.final-cta {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to bottom right, #252547, #1a1a2f);
+}
+
+.final-cta h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  background: linear-gradient(to right, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+.cta-btn2 {
+  display: inline-block;
+  padding: 14px 28px;
+  font-weight: bold;
+  background: linear-gradient(to right, #00ffee, #a000ff);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 15px #a000ff88;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.cta-btn2:hover {
+  box-shadow: 0 0 40px #00ffeeb7;
+  transform: scale(1.1);
+  color: #fdfcfc;
+}
+
+
+footer {
+  background: #0e0d22;
+  padding: 40px 20px;
+  border-top: 1px solid #2c2c54;
+}
+
+footer h5,
+footer h6 {
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+}
+
+footer a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--cyan);
+}
+
+footer i {
+  transition: 0.3s ease;
+}
+
+footer i:hover {
+  transform: scale(1.2);
+}
+
+
+.hero {
+  position: relative;
+  background-image: linear-gradient(135deg, #1a1a2f, #252547);
+  background-size: 400% 400%;
+  animation: moveBg 10s ease infinite;
+  padding: 120px 20px;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+  overflow: hidden;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.1);
+}
+
+@keyframes moveBg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-text {
+  max-width: 800px;
+  padding: 20px;
+  z-index: 2;
+}
+
+.hero-icon {
+  font-size: 40px;
+  color: var(--cyan);
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px #00ffee;
+}
+
+#typewriter {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 44px;
+  background: linear-gradient(to right, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid var(--cyan);
+  width: 0;
+  animation: typing 3s steps(30, end) forwards, blink 0.75s step-end infinite;
+  margin-bottom: 25px;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e0e0ff;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.highlight {
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.neon-shape {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    padding: 10px;
+  }
+
+  #typewriter {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .cta-btn2 {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .chat-preview img {
+    width: 100%;
+  }
+}

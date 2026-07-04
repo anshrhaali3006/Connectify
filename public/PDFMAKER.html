@@ -1,0 +1,193 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word-like Editor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Calibri', sans-serif;
+            background-color: #f3f3f3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            width: 210mm; /* A4 width */
+            height: 297mm; /* A4 height */
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            padding: 20mm;
+            box-sizing: border-box;
+        }
+        .toolbar {
+            width: 210mm;
+            background-color: #f8f8f8;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-start;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .toolbar select, .toolbar button {
+            padding: 5px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+        }
+        .toolbar button {
+            min-width: 40px;
+            text-align: center;
+        }
+        .toolbar button:hover, .toolbar select:hover {
+            background-color: #e0e0e0;
+        }
+        .content {
+            min-height: 257mm; /* A4 height minus padding */
+            outline: none;
+            font-size: 12pt;
+            line-height: 1.5;
+        }
+        .content h1, .content h2, .content h3 {
+            margin: 10px 0;
+        }
+        .content h1 { color: #2e74b5; }
+        .content h2 { color: #1f4e79; }
+        .content h3 { color: #2f2f2f; }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <select id="styleSelect" onchange="applyStyle()">
+            <option value="">Normal</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="h4">Heading 4</option>
+        </select>
+        <select id="fontSelect" onchange="applyFont()">
+            <option value="Calibri">Calibri</option>
+            <option value="Arial">Arial</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Garamond">Garamond</option>
+            <option value="Helvetica">Helvetica</option>
+        </select>
+        <select id="fontSizeSelect" onchange="applyFontSize()">
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="14">14</option>
+            <option value="16">16</option>
+            <option value="18">18</option>
+            <option value="20">20</option>
+            <option value="24">24</option>
+            <option value="28">28</option>
+            <option value="32">32</option>
+        </select>
+        <select id="colorSelect" onchange="applyColor()">
+            <option value="black">Black</option>
+            <option value="blue">Blue</option>
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+        </select>
+        <button onclick="document.execCommand('bold', false, null)">B</button>
+        <button onclick="document.execCommand('italic', false, null)">I</button>
+        <button onclick="document.execCommand('underline', false, null)">U</button>
+        <button onclick="document.execCommand('insertUnorderedList', false, null)">• List</button>
+        <button onclick="document.execCommand('insertOrderedList', false, null)">1. List</button>
+        <button onclick="document.execCommand('undo', false, null)">↶ Undo</button>
+        <button onclick="document.execCommand('redo', false, null)">↷ Redo</button>
+        <button onclick="saveAsPDF()">Save as PDF</button>
+    </div>
+    <div class="page">
+        <div contenteditable="true" class="content">
+            Start typing here...
+        </div>
+    </div>
+    <script>
+        function applyStyle() {
+            const style = document.getElementById('styleSelect').value;
+            if (style) {
+                document.execCommand('formatBlock', false, style);
+            } else {
+                document.execCommand('formatBlock', false, 'p');
+            }
+        }
+        function applyFont() {
+            const font = document.getElementById('fontSelect').value;
+            document.execCommand('fontName', false, font);
+        }
+        function applyFontSize() {
+            const size = document.getElementById('fontSizeSelect').value;
+            document.execCommand('fontSize', false, size);
+        }
+        function applyColor() {
+            const color = document.getElementById('colorSelect').value;
+            document.execCommand('foreColor', false, color);
+        }
+        function saveAsPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+            const content = document.querySelector('.content').innerText;
+            doc.setFont('Calibri', 'normal');
+            doc.setFontSize(12);
+            doc.text(content, 20, 20);
+            doc.save('document.pdf');
+        }
+    </script>
+</body>
+</html>
